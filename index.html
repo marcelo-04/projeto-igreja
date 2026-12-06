@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Evita problemas de layout em dispositivos móveis -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestão de Igreja - Cadastro de Membros</title>
+
+    <!-- Arquivo de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Menu lateral -->
+    <div class="sidebar">
+        <h2>⛪ Igreja Conectada</h2>
+        <nav>
+
+            <a href="index.html" class="active">
+            🏠 Dashboard
+            </a>
+            <a href="membros.html">
+            👥 Membros
+            </a>
+            <a href="visitantes.html">
+            📝 Visitantes
+            </a>
+            <a href="departamentos.html">
+            🏢 Departamentos
+            </a>
+            <a href="ebd.html">
+            📚 EBD
+            </a>
+            <a href="relatorios.html">
+            📊 Relatórios
+            </a>
+            <a href="usuarios.html">
+            ⚙️ Usuários
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main class="content">
+
+        
+    <header class="top-header">
+        <h1>Painel de Controle</h1>
+
+        <!-- Área do usuário -->
+        <div class="user-box">
+            <span id="usuarioInfo"></span>
+            <button id="btnLogout">Sair</button>
+        </div>
+    </header>
+
+                
+        <section class="dashboard">
+
+            <div class="card">
+                <h2 id="totalMembros">0</h2>
+                <p>Membros</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalPastores">0</h2>
+                <p>Pastores</p>
+            </div>
+
+            <div class="card">
+                <h2 id="totalDiaconos">0</h2>
+                <p>Diáconos</p>
+            </div>
+
+            <div class="card">
+                <h2 id="aniversariantes">0</h2>
+                <p>Aniversariantes</p>
+            </div>
+
+        </section>
+        <!-- Formulário de cadastro -->
+        <section class="form-container">
+            <form id="formMembro">
+
+                <!-- Nome -->
+                <div class="input-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required>
+                </div>
+
+                <!-- Data de nascimento e CPF -->
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="nascimento">Data de Nascimento</label>
+                        <!-- type="date" ajuda na validação básica -->
+                        <input type="date" id="nascimento" name="nascimento" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cpf">CPF</label>
+                        <!-- CPF não é obrigatório, mas será validado se preencher -->
+                        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00">
+                    </div>
+                </div>
+
+                <!-- Cargo -->
+                <div class="input-group">
+                    <label for="cargo">Cargo / Função</label>
+                    <select id="cargo" name="cargo">
+                        <option value="">Selecione...</option>
+                        <option value="Pastor">Pastor</option>
+                        <option value="Diacono">Diácono / Diaconisa</option>
+                        <option value="Diretor EBD">Diretor EBD</option>
+                        <option value="Membro">Membro</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Salvar Membro</button>
+            </form>
+        </section>
+
+        <!-- Lista de membros -->
+        <section class="list-container" style="margin-top: 30px;">
+            <h2>Membros Cadastrados</h2>
+
+            <table id="tabelaMembros">
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Cargo</th>
+                        <th>CPF</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="corpoTabela">
+                    <!-- Conteúdo gerado via JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
